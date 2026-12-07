@@ -30,7 +30,7 @@ python -m http.server 8000
 
 ## Автор и права
 
-Дизайн и разработка: **[Liksier](https://github.com/Liksier)**.
+Дизайн и разработка: **[Liksier](https://github.com/Liksier)**. Связь в Telegram: [@HUPENZ](https://t.me/HUPENZ).
 
 © 2026 Liksier. Все права защищены. Код открыт только для просмотра в портфолио. Копировать, публиковать или выдавать работу за свою без письменного разрешения автора запрещено, подробнее в [LICENSE](LICENSE).
 
