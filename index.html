@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacBook Pro — концепт-презентация</title>
+<meta name="claude:search" content="Концепт-презентация ноутбука MacBook Pro с сенсорным экраном и чипом M5 Max в виде сайта с прокруткой. Посетитель листает страницу, а 3D-модель ноутбука вращается, раскрывается и меняет цвет корпуса при наведении. Чёрный фон, серебро и холодный голубой, светящийся сериф и бегущие цифры характеристик. Похоже на продуктовый лендинг или портфолио-проект со скролл-анимациями.">
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="description" content="Концепт-презентация нового MacBook Pro с сенсорным экраном PROLED XDR и чипом M5 Max. Портфолио-проект.">
+<meta name="theme-color" content="#050506">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Manrope:wght@300;400;500&family=Oswald:wght@200;300;400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+} }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script type="module" src="js/main.js"></script>
+<script>
+  /* страховка: если библиотеки не загрузились (нет интернета), не держим прелоадер вечно */
+  setTimeout(function () {
+    var l = document.querySelector('.loader');
+    if (l && !window.__mbReady) { l.remove(); document.body.classList.remove('loading'); document.documentElement.classList.add('no-gl', 'no-js'); }
+  }, 7000);
+</script>
+</head>
+<body>
+
+<!-- Прелоадер -->
+<div class="loader" aria-hidden="true">
+  <div class="ld-n"><span id="ldNum">0</span><sup>%</sup></div>
+  <div class="ld-t">MacBook Pro · <i>концепт</i></div>
+</div>
+
+<!-- Фон -->
+<div class="bg" aria-hidden="true"></div>
+<div class="bgtext" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="tintfx" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- Интерфейс -->
+<header class="hud">
+  <a class="brand" href="#top">MacBook Pro</a>
+  <div class="hud-r"><span class="dot"></span><span id="finishName">Серебристый</span></div>
+</header>
+<div class="side-l" aria-hidden="true">MACBOOK PRO · 2026 · PROLED XDR · M5 MAX · КОНЦЕПТ</div>
+<div class="side-r" aria-hidden="true">
+  <div class="idx"><span id="secIdx">00</span><span class="of">/ 08</span></div>
+  <div class="prog"><i id="progBar"></i></div>
+  <div class="secname" id="secName">Интро</div>
+</div>
+<div class="tap-hint" aria-hidden="true"><i class="th-dot"></i><span id="tapText" data-hint="Коснись — цвет · ↔ Покрути">Коснись — цвет · ↔ Покрути</span></div>
+<div class="cursor" aria-hidden="true"><div class="ring"><span>Сменить цвет</span></div></div>
+
+<main id="top">
+
+  <!-- 00 HERO -->
+  <section class="sec hero" data-kf="hero" data-name="Интро">
+    <div class="hero-top">
+      <div class="mono" data-fade>Концепт · октябрь 2026</div>
+      <h1 class="hero-title glow" data-split>MacBook Pro</h1>
+      <p class="hero-sub" data-split><i>Его можно коснуться.</i></p>
+    </div>
+    <div class="hero-bottom">
+      <div class="mono" data-fade>M5 Pro · M5 Max · PROLED XDR · 14″ и 16″</div>
+      <div class="scroll-hint" data-fade><span>Листай</span><i></i></div>
+    </div>
+  </section>
+
+  <!-- 01 ОТКРЫТИЕ -->
+  <section class="sec left" data-kf="open" data-name="Сенсорный экран">
+    <div class="content">
+      <div class="mono" data-fade>01 — Новый дизайн</div>
+      <h2 class="glow h-glitch" data-split>Впервые на Mac. <i>Сенсорный экран.</i></h2>
+      <p data-fade>MacBook Pro полностью переработан: сенсор встроен прямо в&nbsp;панель, а&nbsp;сверху появился Dynamic Island. Это всё тот же Mac, только теперь его можно коснуться.</p>
+      <div class="chips" data-fade><span>Touch</span><span>Dynamic Island</span><span>macOS 27</span></div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true"><div class="band-track">ТОНЬШЕ · ЛЕГЧЕ · БЫСТРЕЕ · СЕНСОРНЫЙ · ТОНЬШЕ · ЛЕГЧЕ · БЫСТРЕЕ · СЕНСОРНЫЙ ·</div></div>
+
+  <!-- 02 ДИСПЛЕЙ -->
+  <section class="sec left" data-kf="display" data-name="Дисплей">
+    <div class="content">
+      <div class="mono" data-fade>02 — Дисплей</div>
+      <h2 class="glow h-glitch" data-split>PROLED XDR. <i>Чёрный — по-настоящему.</i></h2>
+      <div class="stats">
+        <div class="stat" data-fade><b class="glow"><span data-count="2000">2 000</span></b><small>нит пиковой яркости — и&nbsp;в&nbsp;SDR, и&nbsp;в&nbsp;HDR</small></div>
+        <div class="stat long" data-fade><b class="glow"><span data-count="10000000">10 000 000</span><em>:1</em></b><small>контрастность</small></div>
+        <div class="stat" data-fade><b class="glow"><span data-count="120">120</span><em>Гц</em></b><small>ProMotion, от&nbsp;10&nbsp;Гц</small></div>
+        <div class="stat" data-fade><b class="glow"><em>&gt;</em><span data-count="80">80</span><em>%</em></b><small>покрытия Rec.&nbsp;2020</small></div>
+      </div>
+      <p data-fade>Тандемный OLED, цветовые пространства P3 и&nbsp;Adobe&nbsp;RGB, по&nbsp;желанию — нанотекстурное покрытие против бликов.</p>
+    </div>
+  </section>
+
+  <!-- 03 ЧИП -->
+  <section class="sec right" data-kf="chip" data-name="Чип M5 Max">
+    <div class="content">
+      <div class="mono" data-fade>03 — Производительность</div>
+      <svg class="chip" viewBox="0 0 200 200" data-fade aria-hidden="true">
+        <g class="traces" fill="none" stroke="currentColor" stroke-width="1">
+          <path pathLength="1" d="M60 50V10M80 50V20M100 50V5M120 50V20M140 50V10"/>
+          <path pathLength="1" d="M60 150v40M80 150v30M100 150v45M120 150v30M140 150v40"/>
+          <path pathLength="1" d="M50 60H10M50 80H20M50 100H5M50 120H20M50 140H10"/>
+          <path pathLength="1" d="M150 60h40M150 80h30M150 100h45M150 120h30M150 140h40"/>
+        </g>
+        <rect class="die" x="50" y="50" width="100" height="100" rx="12"/>
+        <rect class="die2" x="60" y="60" width="80" height="80" rx="6"/>
+        <text x="100" y="98" text-anchor="middle" class="chip-t1">M5</text>
+        <text x="100" y="118" text-anchor="middle" class="chip-t2">MAX</text>
+      </svg>
+      <h2 class="glow h-glitch" data-split>M5 Max. <i>Два кристалла — одна мощь.</i></h2>
+      <div class="stats">
+        <div class="stat" data-fade><b class="glow"><span data-count="18">18</span></b><small>ядер CPU: 6 супер&nbsp;+ 12 производительных</small></div>
+        <div class="stat" data-fade><b class="glow"><span data-count="40">40</span></b><small>ядер GPU с&nbsp;нейроускорителями</small></div>
+        <div class="stat" data-fade><b class="glow"><span data-count="128">128</span><em>ГБ</em></b><small>единой памяти</small></div>
+        <div class="stat" data-fade><b class="glow"><span data-count="614">614</span><em>ГБ/с</em></b><small>пропускная способность</small></div>
+      </div>
+      <ul class="claims" data-fade>
+        <li><b>4×</b> быстрее в задачах ИИ</li>
+        <li><b>+30%</b> к скорости CPU</li>
+        <li><b>+50%</b> к мощности графики</li>
+      </ul>
+      <p class="note" data-fade>По сравнению с поколением M4 Max, по данным Apple.</p>
+    </div>
+  </section>
+
+  <div class="band rev" aria-hidden="true"><div class="band-track">M5 MAX · 18 ЯДЕР · 40 GPU · 128 ГБ · M5 MAX · 18 ЯДЕР · 40 GPU · 128 ГБ ·</div></div>
+
+  <!-- 04 ЦВЕТА -->
+  <section class="sec colors" data-kf="colors" data-name="Цвета">
+    <div class="content">
+      <div class="mono" data-fade>04 — Покрытие</div>
+      <h2 class="glow h-glitch" data-split>Наведи. <i>Выбери свой цвет.</i></h2>
+      <p data-fade class="hint-desk">Наведи курсор на MacBook — покрытие корпуса сменится. Или выбери ниже.</p>
+      <p data-fade class="hint-touch">Коснись MacBook — покрытие корпуса сменится. Проведи по нему пальцем — покрутишь. Или выбери цвет ниже.</p>
+      <div class="swatches" role="group" aria-label="Цвет корпуса">
+        <button class="sw" data-i="0" style="--c:#e3e4e6" aria-label="Серебристый"><i></i><span>Серебристый</span></button>
+        <button class="sw" data-i="1" style="--c:#3a3b3f" aria-label="Космический чёрный"><i></i><span>Космический чёрный</span></button>
+        <button class="sw" data-i="2" style="--c:#a9cfe6" aria-label="Ледяной, концепт"><i></i><span>Ледяной <sup>концепт</sup></span></button>
+        <button class="sw" data-i="3" style="--c:#2c3a52" aria-label="Полночь, концепт"><i></i><span>Полночь <sup>концепт</sup></span></button>
+      </div>
+      <div class="finish-big glow" id="finishBig">Серебристый</div>
+    </div>
+  </section>
+
+  <!-- 05 ТОНЬШЕ -->
+  <section class="sec left" data-kf="thin" data-name="Тоньше и легче">
+    <div class="content">
+      <div class="mono" data-fade>05 — Корпус</div>
+      <h2 class="glow h-glitch" data-split>Тоньше. <i>Легче. Заметно.</i></h2>
+      <div class="stats">
+        <div class="stat" data-fade><b class="glow"><span data-count="1.36" data-dec="2">1,36</span><em>кг</em></b><small>14″ — на&nbsp;0,23&nbsp;кг легче</small></div>
+        <div class="stat" data-fade><b class="glow"><span data-count="1.81" data-dec="2">1,81</span><em>кг</em></b><small>16″ — на&nbsp;0,32&nbsp;кг легче</small></div>
+      </div>
+      <div class="ruler" data-fade><i></i><span>−1 мм</span></div>
+      <p data-fade>16-дюймовая модель стала тоньше почти на&nbsp;миллиметр, 14-дюймовая — примерно на&nbsp;полмиллиметра.</p>
+    </div>
+  </section>
+
+  <!-- 06 БАТАРЕЯ -->
+  <section class="sec right" data-kf="battery" data-name="Автономность">
+    <div class="content">
+      <div class="mono" data-fade>06 — Автономность</div>
+      <h2 class="glow h-glitch" data-split>24 часа. <i>Без розетки.</i></h2>
+      <div class="battery" data-fade>
+        <div class="bat-body"><i id="batFill"></i></div>
+        <div class="bat-n glow"><span data-count="24">24</span><em>ч</em></div>
+      </div>
+      <div class="stats">
+        <div class="stat" data-fade><b class="glow"><span data-count="50">50</span><em>%</em></b><small>заряда за&nbsp;30&nbsp;минут</small></div>
+        <div class="stat" data-fade><b class="glow"><em>Wi‑Fi</em> 7</b><small>Bluetooth&nbsp;6, чип Apple&nbsp;N1</small></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true"><div class="band-track">THUNDERBOLT 5 · HDMI 8K · MAGSAFE 3 · SDXC · THUNDERBOLT 5 · HDMI 8K · MAGSAFE 3 · SDXC ·</div></div>
+
+  <!-- 07 ПОРТЫ -->
+  <section class="sec left" data-kf="ports" data-name="Характеристики">
+    <div class="content wide">
+      <div class="mono" data-fade>07 — Всё на месте</div>
+      <h2 class="glow h-glitch" data-split>Все порты. <i>И даже больше.</i></h2>
+      <dl class="specs">
+        <div class="row"><dt>Thunderbolt 5</dt><dd>три порта</dd></div>
+        <div class="row"><dt>HDMI</dt><dd>до 8K</dd></div>
+        <div class="row"><dt>MagSafe 3</dt><dd>быстрая зарядка</dd></div>
+        <div class="row"><dt>SDXC</dt><dd>слот для карт</dd></div>
+        <div class="row"><dt>Наушники</dt><dd>3,5 мм</dd></div>
+        <div class="row"><dt>Звук</dt><dd>шесть динамиков, бас на&nbsp;50% глубже</dd></div>
+        <div class="row"><dt>Накопитель</dt><dd>до 16 ТБ SSD</dd></div>
+        <div class="row"><dt>Мониторы</dt><dd>до четырёх внешних (M5 Max)</dd></div>
+        <div class="row"><dt>Система</dt><dd>macOS 27</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 08 ФИНАЛ -->
+  <section class="sec final" data-kf="final" data-name="Финал">
+    <div class="final-top">
+      <div class="mono" data-fade>08 — Новый MacBook Pro</div>
+      <h2 class="final-title glow" data-split>MacBook Pro</h2>
+      <p class="hero-sub" data-split><i>Коснись будущего.</i></p>
+    </div>
+    <div class="final-bottom">
+      <div class="prices" data-fade>
+        <div><small>14″ M5 Pro</small><b>от $2 899</b></div>
+        <div><small>16″ M5 Pro</small><b>от $3 399</b></div>
+        <div><small>14″ M5 Max</small><b>от $4 499</b></div>
+        <div><small>16″ M5 Max</small><b>от $4 799</b></div>
+      </div>
+      <a class="btn" href="#top" id="toTop" data-fade>В начало ↑</a>
+      <p class="disclaimer" data-fade>Концепт-презентация для портфолио. Не является официальным сайтом Apple. Характеристики — из открытых источников, октябрь 2026.</p>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
