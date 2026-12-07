@@ -1,5 +1,7 @@
 /* MacBook Pro — концепт-презентация
-   Three.js (процедурная 3D-модель) + GSAP ScrollTrigger + Lenis */
+   Three.js (процедурная 3D-модель) + GSAP ScrollTrigger + Lenis
+   © 2026 Liksier — https://github.com/Liksier
+   Все права защищены. Копирование и публикация без разрешения автора запрещены (см. LICENSE). */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js';
