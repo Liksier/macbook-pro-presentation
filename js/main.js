@@ -161,6 +161,13 @@ sections.forEach((sec, i) => {
   });
 });
 
+// карточка Telegram на ПК закреплена в углу экрана и показывается только на финале
+ScrollTrigger.create({
+  trigger: '.final', start: 'top 45%',
+  onEnter: () => document.body.classList.add('at-final'),
+  onLeaveBack: () => document.body.classList.remove('at-final'),
+});
+
 // бегущие ленты, привязанные к скроллу
 document.querySelectorAll('.band').forEach(b => {
   const rev = b.classList.contains('rev');
@@ -176,6 +183,33 @@ gsap.to('#progBar', { scaleY: 1, ease: 'none', scrollTrigger: { start: 0, end: '
 // кнопка «в начало»
 document.getElementById('toTop').addEventListener('click', e => { e.preventDefault(); scrollToTop(); });
 document.querySelector('.brand').addEventListener('click', e => { e.preventDefault(); scrollToTop(); });
+
+/* ------------------------------------------------------------------ */
+/* QR-код Telegram (@HUPENZ → https://t.me/HUPENZ)                     */
+/* матрица 29×29, коррекция ошибок H; каждая строка — 29 бит в base36  */
+/* ------------------------------------------------------------------ */
+(() => {
+  const box = document.getElementById('tgQr');
+  if (!box) return;
+  const ROWS = ['8tni4f', '4icp4x', '6geh5p', '6gdvfh', '6hf2al', '4iny2p', '8tz2pr', '1124g', '1ss4b4', '87phrp', '7k7ura', '50ebe9', '3kp7l7', '3syw6k', '6lmfqz',
+    '7xq3mh', '62rgvf', 'l4leo', '4o0nzs', '1adnf3', '3bisj5', '174ez', '8ubkno', '4ir3mb', '6gqnlo', '6h2oly', '6hfmll', '4igoyi', '8tmrmu'];
+  const n = 29, q = 2, S = n + 2 * q, c = (n - 1) / 2, LR = 3.4;
+  const inFinder = (r, k) => (r < 7 && k < 7) || (r < 7 && k >= n - 7) || (r >= n - 7 && k < 7);
+  let mods = '';
+  ROWS.forEach((v, r) => {
+    const bits = parseInt(v, 36).toString(2).padStart(n, '0');
+    for (let k = 0; k < n; k++) {
+      if (bits[k] !== '1' || inFinder(r, k) || Math.hypot(r - c, k - c) < LR + 0.6) continue;
+      mods += `<rect x="${k + q + 0.03}" y="${r + q + 0.03}" width=".94" height=".94" rx=".3"/>`;
+    }
+  });
+  const finder = (x, y) => `<rect x="${x + 0.5}" y="${y + 0.5}" width="6" height="6" rx="1.9" fill="none" stroke="currentColor"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx=".9"/>`;
+  const m = c + q + 0.5;
+  box.innerHTML = `<svg class="tg-qr" viewBox="0 0 ${S} ${S}" role="img" aria-label="QR-код: Telegram @HUPENZ" fill="currentColor">`
+    + finder(q, q) + finder(q + n - 7, q) + finder(q, q + n - 7) + mods
+    + `<circle class="qr-logo" cx="${m}" cy="${m}" r="${LR}"/>`
+    + `<path class="qr-plane" transform="translate(${m - 2.1} ${m - 1.8}) scale(.175)" d="M1.1 10.1 21.4 2.3c.9-.3 1.7.2 1.4 1.6l-3.5 16.4c-.2 1.2-.9 1.5-1.9.9l-5.2-3.8-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.3 9.6-8.7c.4-.4-.1-.6-.6-.2L6.2 13.6 1.1 12c-1.1-.3-1.1-1.1.2-1.6z"/></svg>`;
+})();
 
 /* ------------------------------------------------------------------ */
 /* Смена покрытия (DOM-часть)                                          */
@@ -459,19 +493,39 @@ function initGL() {
     thin:    { x: 0.13,  y: -0.02, rx: 0.05, ry: -1.5708, rz: 0,   lid: 0,    s: 1.4,  rings: 0,    scr: 0 },
     battery: { x: -0.19, y: -0.02, rx: 0.18, ry: 0.5,   rz: 0,     lid: 1,    s: 0.95, rings: 0,    scr: 1 },
     ports:   { x: 0.17,  y: -0.02, rx: 0.14, ry: 1.3,   rz: 0,     lid: 0.8,  s: 1.2,  rings: 0,    scr: 0.8 },
-    final:   { x: 0,     y: -0.16, rx: 0.24, ry: 0,     rz: 0,     lid: 1,    s: 0.8,  rings: 1,    scr: 1 },
+    final:   { x: 0,     y: -0.19, rx: 0.24, ry: 0,     rz: 0,     lid: 1,    s: 0.55, rings: 1,    scr: 1 },
   };
   const KF_M = {};
   Object.entries(KF_D).forEach(([n, v]) => {
-    KF_M[n] = { ...v, x: 0, y: n === 'hero' ? -0.04 : n === 'final' ? -0.05 : 0.2, s: v.s * (n === 'display' || n === 'thin' ? 0.85 : 0.95) };
+    KF_M[n] = { ...v, x: 0, y: n === 'hero' ? -0.04 : n === 'final' ? -0.05 : 0.2, s: n === 'final' ? 0.85 : v.s * (n === 'display' || n === 'thin' ? 0.85 : 0.95) };
   });
   let mob = isMobile();
   const S = { ...(mob ? KF_M : KF_D).hero };
   let kfTriggers = [];
+  // Финал: вписываем макбук в пустой блок .lap-slot между заголовком и ценами.
+  // Константы измерены на открытой модели (rx .24): высота рамки ≈ 0.55·s, а точка
+  // опоры (корпус) ниже центра рамки на ≈ 0.18·s (в долях высоты экрана при fit = 1).
+  const slot = document.querySelector('.lap-slot');
+  const fitNow = () => {
+    const vwW = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * (innerWidth / innerHeight);
+    return mob ? Math.min(1, vwW / 4.4) : Math.min(1, vwW / 8.2);
+  };
+  function fitFinalToSlot(KF) {
+    if (!slot) return;
+    const r = slot.getBoundingClientRect();
+    const maxScroll = document.documentElement.scrollHeight - innerHeight;
+    const top = r.top + scrollY - maxScroll;                 // где блок окажется в конце прокрутки
+    const hF = r.height / innerHeight, cF = (top + r.height / 2) / innerHeight;
+    const fit = fitNow();
+    const s = Math.max(0.3, Math.min(1.1, hF / 0.55 / fit));
+    KF.final = { ...KF.final, x: 0, s, y: 0.5 - (cF + 0.18 * s * fit) };
+  }
+
   function buildKF() {
     kfTriggers.forEach(t => { t.scrollTrigger && t.scrollTrigger.kill(); t.kill(); });
     kfTriggers = [];
     const KF = mob ? KF_M : KF_D;
+    fitFinalToSlot(KF);
     sections.forEach((sec, i) => {
       if (i === 0) return;
       const a = KF[sections[i - 1].dataset.kf], b = KF[sec.dataset.kf];
@@ -567,13 +621,18 @@ function initGL() {
   }
 
   /* ---------- ресайз ---------- */
-  let rzT;
+  let rzT, lastW = innerWidth, lastH = innerHeight;
   addEventListener('resize', () => {
     renderer.setSize(innerWidth, innerHeight, false);
     camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
     pMat.uniforms.uPR.value = renderer.getPixelRatio();
     clearTimeout(rzT);
-    rzT = setTimeout(() => { const m = isMobile(); if (m !== mob) { mob = m; buildKF(); } }, 200);
+    // пересобираем ключевые кадры: меняется и раскладка, и место под макбук в финале.
+    // На телефоне адресная строка дёргает высоту на ~60–100 px — это не повод пересобирать.
+    rzT = setTimeout(() => {
+      if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 120) return;
+      lastW = innerWidth; lastH = innerHeight; mob = isMobile(); buildKF();
+    }, 250);
   });
 
   /* ---------- телефон: подсказка под макбуком + текст растворяется, не перекрывая его ---------- */
@@ -656,11 +715,11 @@ function initGL() {
     updateMobileLayout();
   });
 
-  return { intro, setFinish: applyFinish };
+  return { intro, setFinish: applyFinish, rebuild: buildKF };
 }
 
 try { gl = initGL(); } catch (e) { console.error(e); document.documentElement.classList.add('no-gl'); gl = null; }
 
 /* старт после загрузки шрифтов (не дольше 2.5 с) */
 Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 2500))])
-  .then(() => { ScrollTrigger.refresh(); startIntro(); });
+  .then(() => { gl ? gl.rebuild() : ScrollTrigger.refresh(); startIntro(); });

@@ -89,6 +89,7 @@ p{color:var(--silver2);font-size:clamp(15px,1.1vw,17px);max-width:440px;margin-t
 
 .hero{flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding-top:15vh;padding-bottom:7vh}
 .hero-title,.final-title{font:300 clamp(66px,12.5vw,210px)/.88 var(--serif);letter-spacing:-.025em}
+.final-title{font-size:clamp(60px,9vw,150px)}
 .hero-sub{font:300 clamp(28px,3.6vw,58px)/1.1 var(--serif);margin-top:1vh;max-width:none;color:var(--silver)}
 .hero .mono{margin-bottom:2vh}
 .hero-bottom{display:flex;flex-direction:column;align-items:center;gap:22px}
@@ -152,7 +153,9 @@ p{color:var(--silver2);font-size:clamp(15px,1.1vw,17px);max-width:440px;margin-t
 .specs dt{font:300 clamp(20px,1.7vw,26px)/1.1 var(--serif);color:var(--silver)}
 .specs dd{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:right;align-self:center}
 
-.final{flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding-top:14vh;padding-bottom:6vh}
+.final{flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;padding-top:12vh;padding-bottom:6vh}
+/* пустое место под 3D-макбук: скрипт подгоняет модель под этот блок */
+.lap-slot{flex:none;width:100%;height:clamp(190px,36vh,420px);margin:2vh 0}
 .final-bottom{display:flex;flex-direction:column;align-items:center;gap:26px;width:100%}
 .prices{display:grid;grid-template-columns:repeat(4,auto);gap:10px 46px}
 .prices small{display:block;font:400 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
@@ -160,6 +163,21 @@ p{color:var(--silver2);font-size:clamp(15px,1.1vw,17px);max-width:440px;margin-t
 .btn{display:inline-block;padding:15px 32px;border-radius:40px;border:1px solid rgba(143,211,255,.6);font:400 11px var(--mono);letter-spacing:.22em;
   text-transform:uppercase;color:var(--ice);box-shadow:0 0 30px rgba(143,211,255,.15) inset;transition:background .4s,color .4s,box-shadow .4s}
 .btn:hover{background:var(--ice);color:#04121b;box-shadow:0 0 40px rgba(143,211,255,.55)}
+/* карточка Telegram с QR: на ПК — левый верхний угол финала, на телефоне — в потоке внизу */
+.tg-card{position:fixed;top:84px;left:var(--pad);z-index:41;display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;
+  opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s}
+body.at-final .tg-card{opacity:1;visibility:visible;transform:none;transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.tg-qr-box{display:block;width:128px;height:128px;padding:7px;border-radius:18px;background:linear-gradient(145deg,#f1f3f6,#c9ced5);
+  box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 10px 40px rgba(0,0,0,.6),0 0 34px rgba(143,211,255,.18);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.tg-qr{display:block;width:100%;height:100%;color:#050506}
+.tg-qr .qr-logo{fill:#050506}
+.tg-qr .qr-plane{fill:#8fd3ff}
+.tg-card:hover .tg-qr-box,.tg-card:focus-visible .tg-qr-box{transform:translateY(-4px) scale(1.04);box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 14px 44px rgba(0,0,0,.6),0 0 44px rgba(143,211,255,.45)}
+.tg-card:focus-visible{outline:1px solid var(--ice);outline-offset:6px;border-radius:18px}
+.tg-meta{display:flex;flex-direction:column;gap:3px}
+.tg-meta small{font:400 9px var(--mono);letter-spacing:.25em;text-transform:uppercase;color:var(--dim)}
+.tg-meta b{font:300 22px/1 var(--cond);letter-spacing:.04em;color:var(--silver)}
+.tg-meta em{font:italic 300 15px var(--serif);color:var(--ice)}
 .credit{font:400 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--silver2);margin-top:0;max-width:none}
 .credit a{color:var(--ice);border-bottom:1px solid rgba(143,211,255,.4);transition:border-color .3s}
 .credit a:hover{border-color:var(--ice)}
@@ -192,10 +210,13 @@ p{color:var(--silver2);font-size:clamp(15px,1.1vw,17px);max-width:440px;margin-t
     background:linear-gradient(180deg,transparent,rgba(5,5,6,.82) 22%,rgba(5,5,6,.92))}
   .hero{padding-top:14vh;padding-bottom:6vh}
   .final{padding-top:12vh}
+  .lap-slot{height:clamp(170px,30vh,300px);margin:1vh 0}
   .stats{gap:22px 20px;margin-top:28px}
   .stat b{font-size:clamp(36px,11vw,54px)}
   .stat.long{grid-column:1 / -1;order:3}
   .prices{grid-template-columns:repeat(2,auto);gap:14px 30px}
+  .tg-card{position:static;flex-direction:row;align-items:center;gap:16px;opacity:1;visibility:visible;transform:none}
+  .tg-qr-box{width:96px;height:96px;padding:5px;border-radius:14px}
   .chip{width:84px;height:84px;margin-bottom:14px}
   .claims{gap:18px}
   .colors{padding-top:50vh}
@@ -221,6 +242,7 @@ p{color:var(--silver2);font-size:clamp(15px,1.1vw,17px);max-width:440px;margin-t
   .hint-desk{display:none}.hint-touch{display:block}
   .cursor{display:none}
   .tap-hint{display:flex}
+  body.at-final .tap-hint{visibility:hidden}
 }
 @media (prefers-reduced-motion:reduce){
   .grain,.bgtext div,.scroll-hint i{animation:none}
